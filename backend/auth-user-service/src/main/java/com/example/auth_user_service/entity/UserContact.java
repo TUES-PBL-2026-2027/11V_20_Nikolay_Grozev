@@ -44,4 +44,16 @@ public class UserContact {
     public User getUser() {
         return user;
     }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public PreferredChannel getPreferredChannel() {
+        return preferredChannel;
+    }
 }

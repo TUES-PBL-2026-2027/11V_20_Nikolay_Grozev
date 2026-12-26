@@ -11,4 +11,6 @@ public interface UserContactRepository extends JpaRepository<UserContact, UUID> 
     boolean existsByEmail(String email);
 
     Optional<UserContact> findByEmail(String email);
+
+    Optional<UserContact> findByUserId(UUID userId);
 }

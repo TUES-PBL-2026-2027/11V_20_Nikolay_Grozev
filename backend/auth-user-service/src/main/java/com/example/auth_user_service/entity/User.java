@@ -20,6 +20,8 @@ public class User {
 
     private String fullName;
 
+    private int reputationScore;
+
     protected User() {
     }
 
@@ -38,5 +40,13 @@ public class User {
 
     public String getFullName() {
         return fullName;
+    }
+
+    public int getReputationScore() {
+        return reputationScore;
+    }
+
+    public void setReputationScore(int reputationScore) {
+        this.reputationScore = reputationScore;
     }
 }
