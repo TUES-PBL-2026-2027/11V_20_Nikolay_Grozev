@@ -114,6 +114,14 @@ X-Internal-Api-Key: ${INTERNAL_API_KEY}
 `phone` may be `null`. `401`: missing or wrong key. `404`: unknown user.
 
 ```
+POST http://auth-user-service:8081/internal/users/contacts
+X-Internal-Api-Key: ${INTERNAL_API_KEY}
+
+{ "userIds": ["uuid", "uuid"] }
+```
+`200`: a list of the objects above; unknown ids are left out. Used for lists, so one request serves all users.
+
+```
 PUT http://auth-user-service:8081/internal/users/{userId}/reputation
 X-Internal-Api-Key: ${INTERNAL_API_KEY}
 
@@ -124,7 +132,7 @@ X-Internal-Api-Key: ${INTERNAL_API_KEY}
 - Base URL from `AUTH_SERVICE_URL`; timeout 2 seconds.
 - **Never copy** contacts into the catalog database: fetch them when showing notifications (with the buyer's `reputationScore`).
 - If auth does not respond: return the notification with `contact: null`, `contactAvailable: false`, `reputationScore: null`, and log the error.
-- Listing details expose **only** `fullName` (seller name) and `reputationScore` from this response.
+- The listing list and details expose **only** `fullName` (seller name) and `reputationScore` from this response. Both return `{ "listing": {...}, "sellerName", "sellerReputationScore" }` per listing; the seller fields are `null` if auth does not respond.
 
 ## Reputation (MVP)
 

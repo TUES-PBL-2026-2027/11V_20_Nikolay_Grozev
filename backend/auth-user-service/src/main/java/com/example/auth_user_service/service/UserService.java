@@ -9,6 +9,7 @@ import com.example.auth_user_service.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -23,11 +24,16 @@ public class UserService {
     }
 
     public ProfileResponse getProfile(UUID userId) {
-        UserContact contact = contactRepository.findByUserId(userId)
+        return contactRepository.findByUserId(userId)
+                .map(this::toProfile)
                 .orElseThrow(UserNotFoundException::new);
-        User user = contact.getUser();
-        return new ProfileResponse(user.getId(), user.getFullName(), contact.getEmail(), contact.getPhone(),
-                contact.getPreferredChannel(), user.getReputationScore());
+    }
+
+    /** Unknown ids are left out of the result. */
+    public List<ProfileResponse> getProfiles(List<UUID> userIds) {
+        return contactRepository.findByUserIdIn(userIds).stream()
+                .map(this::toProfile)
+                .toList();
     }
 
     @Transactional
@@ -36,5 +42,11 @@ public class UserService {
                 .orElseThrow(UserNotFoundException::new);
         // No save() needed: a changed entity is written when the transaction commits.
         user.setReputationScore(reputationScore);
+    }
+
+    private ProfileResponse toProfile(UserContact contact) {
+        User user = contact.getUser();
+        return new ProfileResponse(user.getId(), user.getFullName(), contact.getEmail(), contact.getPhone(),
+                contact.getPreferredChannel(), user.getReputationScore());
     }
 }

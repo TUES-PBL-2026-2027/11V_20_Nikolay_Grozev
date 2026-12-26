@@ -1,6 +1,7 @@
 package com.example.catalog_notification_service.controller;
 
 import com.example.catalog_notification_service.dto.CreateListingRequest;
+import com.example.catalog_notification_service.dto.ListingDetailsResponse;
 import com.example.catalog_notification_service.dto.ListingResponse;
 import com.example.catalog_notification_service.service.ListingService;
 import jakarta.validation.Valid;
@@ -29,12 +30,12 @@ public class ListingController {
     }
 
     @GetMapping
-    public List<ListingResponse> getActiveListings() {
+    public List<ListingDetailsResponse> getActiveListings() {
         return listingService.getActiveListings();
     }
 
     @GetMapping("/{id}")
-    public ListingResponse getListing(@PathVariable UUID id) {
+    public ListingDetailsResponse getListing(@PathVariable UUID id) {
         return listingService.getListing(id);
     }
 

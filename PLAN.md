@@ -27,7 +27,7 @@
 | 6 | catalog: `GET /api/listings`, `GET /api/listings/{id}`, `POST /api/listings`; list shows `ACTIVE` only | Postman: create, list, negative price 400 |
 | 7 | catalog: `BuyerContactClient` (interface + REST implementation); seller name and reputation in listing details | Details show both |
 | 8 | catalog: Strategy + Factory Method | Compiles; short test for both channels |
-| 9 | catalog: `POST /api/listings/{id}/interest`, `GET /api/notifications`, `PATCH /api/notifications/{id}/read`; notifications include `listingId`, `buyerId`, buyer reputation | 201; repeat 409; own listing 400; another user's notification 404; with auth stopped `contactAvailable: false` |
+| 9 | catalog: `POST /api/listings/{id}/interest`, `GET /api/notifications`, `PATCH /api/notifications/{id}/read`; notifications include `listingId`, `buyerId`, buyer reputation | 201; repeat 409; own listing 400; another user's notification 404; with auth stopped `contactAvailable: false`; fetch all buyers with one `BuyerContactClient.findContacts` call |
 
 `/clear`
 
