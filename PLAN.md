@@ -8,13 +8,13 @@
 - [ ] Install JDK 25, Node.js, Docker Desktop, Git, Postman.
 - [ ] GitHub repo (private, teacher as collaborator). Before the first commit, `.gitignore`: `target/`, `node_modules/`, `.next/`, `.env`, `.env.local`, `.idea/`.
 - [ ] Download both services from start.spring.io (Maven, Java 25, Boot 4.2.1): Spring Web, Spring Data JPA, PostgreSQL Driver, Flyway, Validation, Spring Security, OAuth2 Resource Server.
-- [ ] `npx create-next-app@latest frontend` (with Tailwind).
+- [ ] `npx create-next-app@latest frontend/src` (with Tailwind).
 - [ ] Put `CLAUDE.md`, `DB_SCHEMA.md`, `PLAN.md` in the root and `SKILL.md` in `.claude/skills/defense-check/`.
 
 ## Phase 1: backend and database (priority 1)
 | # | Task | Check |
 |---|------|-------|
-| 1 | `docker-compose.yml` with PostgreSQL only + `.env` and `.env.example`; both services load `.env` via `spring.config.import=optional:file:../.env[.properties]` | Container is healthy |
+| 1 | `docker-compose.yml` with PostgreSQL only + `.env` and `.env.example`; both services load `.env` via `spring.config.import=optional:file:../../.env[.properties]` | Container is healthy |
 | 2 | auth: config and Flyway V1 | Service starts; tables are in `auth_schema` |
 | 3 | auth: entity, repository, service, DTOs, controller for `POST /api/auth/register` and `/login` (JWT), error handling | Postman: 201, duplicate email 409, login 200, wrong password 401 |
 | 4 | auth: `GET /api/auth/me`, internal contact endpoint and internal reputation `PUT` (`/me` and contact include `reputationScore`) | `/me` with token 200; `/internal` without key 401; `PUT` changes the score |

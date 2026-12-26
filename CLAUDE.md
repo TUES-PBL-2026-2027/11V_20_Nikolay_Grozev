@@ -17,9 +17,9 @@ I am a student and a beginner in Spring Boot, Docker and Kubernetes. I defend th
 Java 25, Spring Boot 4.2.1 (no 3.x dependency names), Maven, PostgreSQL 17, Flyway, Spring Data JPA (`ddl-auto: validate`), Next.js + Tailwind CSS, JUnit 5 + Mockito.
 
 ```
-auth-user-service/             port 8081, auth_schema
-catalog-notification-service/  port 8082, catalog_schema
-frontend/                      port 3000
+backend/auth-user-service/             port 8081, auth_schema
+backend/catalog-notification-service/  port 8082, catalog_schema
+frontend/src/                          port 3000
 k8s/  .github/workflows/  docker-compose.yml
 pom.xml                        <modules> only: one command runs all tests
 ```

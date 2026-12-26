@@ -1,3 +1,5 @@
 spring:
   application:
     name: catalog-notification-service
+  config:
+    import: optional:file:../../.env[.properties]
