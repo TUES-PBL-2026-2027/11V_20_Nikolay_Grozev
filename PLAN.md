@@ -5,7 +5,7 @@
 **Tokens:** `/clear` between phases; `/model sonnet` for daily work; on errors paste only the relevant log lines.
 
 ## Phase 0: setup (manual, no tokens)
-- [ ] Install JDK 21, Node.js, Docker Desktop, Git, Postman.
+- [ ] Install JDK 25, Node.js, Docker Desktop, Git, Postman.
 - [ ] GitHub repo (private, teacher as collaborator). Before the first commit, `.gitignore`: `target/`, `node_modules/`, `.next/`, `.env`, `.env.local`, `.idea/`.
 - [ ] Download both services from start.spring.io (Maven, Java 25, Boot 4.2.1): Spring Web, Spring Data JPA, PostgreSQL Driver, Flyway, Validation, Spring Security, OAuth2 Resource Server.
 - [ ] `npx create-next-app@latest frontend` (with Tailwind).
