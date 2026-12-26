@@ -55,3 +55,6 @@ Problem: the buyer's contact is displayed differently depending on their preferr
 
 ## Out of scope
 Guest role, payments, chat, delivery. Also out: category management, image resizing, CDN, cache, queue.
+
+## Sources of truth
+`CLAUDE.md`, `DB_SCHEMA.md` and `PLAN.md` are authoritative. Do not read `docs/` unless I ask. If anything there conflicts, follow these three files.
