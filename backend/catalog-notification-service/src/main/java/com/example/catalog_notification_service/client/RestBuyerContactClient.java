@@ -4,14 +4,11 @@ import com.example.catalog_notification_service.dto.ContactsRequest;
 import com.example.catalog_notification_service.dto.UserContactResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -24,21 +21,11 @@ import java.util.stream.Collectors;
 public class RestBuyerContactClient implements BuyerContactClient {
 
     private static final Logger log = LoggerFactory.getLogger(RestBuyerContactClient.class);
-    private static final String API_KEY_HEADER = "X-Internal-Api-Key";
-    private static final Duration TIMEOUT = Duration.ofSeconds(2);
 
     private final RestClient restClient;
 
-    public RestBuyerContactClient(@Value("${auth-service.url}") String authServiceUrl,
-                                  @Value("${internal.api-key}") String apiKey) {
-        SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(TIMEOUT);
-        requestFactory.setReadTimeout(TIMEOUT);
-        this.restClient = RestClient.builder()
-                .baseUrl(authServiceUrl)
-                .defaultHeader(API_KEY_HEADER, apiKey)
-                .requestFactory(requestFactory)
-                .build();
+    public RestBuyerContactClient(RestClient authRestClient) {
+        this.restClient = authRestClient;
     }
 
     @Override
