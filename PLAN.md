@@ -34,7 +34,7 @@
 | # | Task | Check |
 |---|------|-------|
 | 9a | catalog: `POST /api/listings/{id}/sold`, `GET /api/deals` (rules in `DB_SCHEMA.md`) | Seller 200; other user 403; buyer without interest 400; sell twice 409; interest on `SOLD` 409 |
-| 9b | catalog: `ReviewService`, `POST /api/reviews`, `GET /api/reviews?userId=`, `ReputationClient` | 201; second review 409; stranger 403; `score: 2` 400; target's reputation changes |
+| 9b | catalog: `ReviewService`, `POST /api/reviews`, `GET /api/reviews?userId=`, `ReputationClient`; calculate the score in one repository query and keep every review as its own row | 201; second review 409; stranger 403; `score: 2` 400; target's reputation changes |
 
 `/clear`
 
@@ -50,7 +50,7 @@
 | 11 | Next.js rewrites; registration and login (token in localStorage) | Register and log in in the browser |
 | 12 | Catalog, listing details, new listing | A second user sees the listing |
 | 13 | "Contact seller" button and notifications panel | Full scenario with two accounts |
-| 13a | "Mark as sold" button and buyer reputation in notifications; "My deals" page with own reputation and review form; seller's reviews in listing details; rewrites for `/api/deals`, `/api/reviews` | Two accounts rate each other; scores update |
+| 13a | "Mark as sold" button and buyer reputation in notifications; "My deals" page with own reputation and review form; seller's reviews in listing details; rewrites for `/api/deals`, `/api/reviews`; choose what to show from the listing `status` | Two accounts rate each other; scores update |
 
 `/clear`
 
@@ -98,3 +98,19 @@ Do these only after step 20 works. Each step: commit → push → verify on `loc
 |---|------|-------|
 | 21 | `README.md`: what it does, Mermaid diagram, both patterns (problem, pattern, why, where), run and test from scratch | Fresh `git clone` + README only → works |
 | 22 | Rehearsal: live demo, `kubectl get/describe/logs`, delete the DB pod | You can explain everything without reading |
+
+## Later features (optional, not scheduled)
+Do these only if asked, after step 22. Before starting one, write its rules in `DB_SCHEMA.md`.
+
+| # | Task | Check |
+|---|------|-------|
+| 23 | Two-way sale confirmation: `/sold` sets `PENDING`; `POST /api/listings/{id}/confirm` (chosen buyer), `/reject` (buyer or seller, back to `ACTIVE`, `buyer_id` cleared); `/api/deals` includes `PENDING`; UI buttons; update the MVP line in `CLAUDE.md` | Buyer confirms → `SOLD`; reject → `ACTIVE`; review on `PENDING` 409; interest on `PENDING` 409 |
+| 24 | Reputation cap: each reviewer counts once towards a user's score, using their latest review | Two sales between the same pair change the score by at most 1 |
+| 25 | Quality stars (1-5, buyer rates seller); average per reviewer first, then across reviewers | Invalid value 400; old reviews without stars still show |
+| 26 | Public past sales on the seller's profile: title, price, review date, comment; no buyer names | Another user sees the history without buyer names |
+
+Notes for these:
+- Keep all sale state changes in `DealService`. In step 23, refuse interest when the status is not `ACTIVE` (the current check is only for `SOLD`).
+- Never edit a migration that has already run. Each new one takes the next free version number, so the categories seed (20a) may not be `V2`.
+- Listings do not store when they were sold. If step 26 needs the real sale date, add a `sold_at` column early; older sales will not have it.
+- The cap does not stop someone registering many fake accounts; that needs verified email or phone (`is_verified`).
