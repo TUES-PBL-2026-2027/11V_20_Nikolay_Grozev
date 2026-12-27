@@ -22,6 +22,8 @@ public class Listing {
 
     private UUID sellerId;
 
+    private UUID buyerId;
+
     private String title;
 
     private String description;
@@ -60,6 +62,10 @@ public class Listing {
         return sellerId;
     }
 
+    public UUID getBuyerId() {
+        return buyerId;
+    }
+
     public String getTitle() {
         return title;
     }
@@ -86,5 +92,10 @@ public class Listing {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public void markSoldTo(UUID buyerId) {
+        this.buyerId = buyerId;
+        this.status = ListingStatus.SOLD;
     }
 }

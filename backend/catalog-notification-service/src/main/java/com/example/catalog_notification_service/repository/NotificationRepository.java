@@ -16,4 +16,6 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
     List<Notification> findBySellerIdOrderByCreatedAtDesc(UUID sellerId, Pageable pageable);
 
     Optional<Notification> findByIdAndSellerId(UUID id, UUID sellerId);
+
+    boolean existsByListingIdAndBuyerId(UUID listingId, UUID buyerId);
 }

@@ -49,18 +49,12 @@ public class ListingService {
     public ListingResponse createListing(UUID sellerId, CreateListingRequest request) {
         Listing listing = new Listing(sellerId, request.title(), request.description(), request.price(),
                 request.meetingLocation(), request.meetingDate());
-        return toResponse(listingRepository.save(listing));
+        return ListingResponse.from(listingRepository.save(listing));
     }
 
     private ListingDetailsResponse toDetails(Listing listing, Optional<UserContactResponse> seller) {
-        return new ListingDetailsResponse(toResponse(listing),
+        return new ListingDetailsResponse(ListingResponse.from(listing),
                 seller.map(UserContactResponse::fullName).orElse(null),
                 seller.map(UserContactResponse::reputationScore).orElse(null));
-    }
-
-    private ListingResponse toResponse(Listing listing) {
-        return new ListingResponse(listing.getId(), listing.getSellerId(), listing.getTitle(),
-                listing.getDescription(), listing.getPrice(), listing.getMeetingLocation(),
-                listing.getMeetingDate(), listing.getStatus(), listing.getCreatedAt());
     }
 }
