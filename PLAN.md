@@ -47,10 +47,10 @@
 ## Phase 2: UI (priority 2)
 | # | Task | Check |
 |---|------|-------|
-| 11 | Next.js rewrites; registration and login (token in localStorage) | Register and log in in the browser |
+| 11 | Theme, layout and landing page from `frontend/STYLING.md`; registration, login and logout with Server Actions (token in an `httpOnly` cookie) | Register and log in in the browser |
 | 12 | Catalog, listing details, new listing | A second user sees the listing |
 | 13 | "Contact seller" button and notifications panel | Full scenario with two accounts |
-| 13a | "Mark as sold" button and buyer reputation in notifications; "My deals" page with own reputation and review form; seller's reviews in listing details; rewrites for `/api/deals`, `/api/reviews`; choose what to show from the listing `status` | Two accounts rate each other; scores update |
+| 13a | "Mark as sold" button and buyer reputation in notifications; "My deals" page with own reputation and review form; seller's reviews in listing details; choose what to show from the listing `status` | Two accounts rate each other; scores update |
 
 `/clear`
 
@@ -88,9 +88,9 @@ Do these only after step 20 works. Each step: commit → push → verify on `loc
 
 | # | Task | Check |
 |---|------|-------|
-| 20a | Categories: `V2__seed_categories.sql`, `GET /api/categories`, optional `categoryIds` on create; select in the form, names on the listing; rewrite for `/api/categories`; tests | Listing works with and without categories |
+| 20a | Categories: `V2__seed_categories.sql`, `GET /api/categories`, optional `categoryIds` on create; select in the form, names on the listing; tests | Listing works with and without categories |
 | 20b | Images backend: `ImageStorage` class, upload and download endpoints (rules in `DB_SCHEMA.md`); `IMAGES_DIR` volume in Compose (Dockerfile creates the folder owned by the non-root user); tests | Upload 201; wrong type 400; over 5 MB 413; 4th image 409; files survive `down` and `up` |
-| 20c | Images in K8s and UI: PV and PVC for `IMAGES_DIR`, initContainer so the non-root user can write; optional file input, images in catalog and details; rewrites for `/api/images` | Listing works with and without images; images survive a new deploy |
+| 20c | Images in K8s and UI: PV and PVC for `IMAGES_DIR`, initContainer so the non-root user can write; optional file input, images in catalog and details; rewrite for `/api/images`, raise the Server Action body limit | Listing works with and without images; images survive a new deploy |
 
 `/clear`
 
