@@ -23,12 +23,30 @@ export type ListingDetails = {
   sellerReputationScore: number | null;
 };
 
-// contact is null when the auth service cannot be reached.
+// contact and reputationScore are null when the auth service cannot be reached.
 export type Notification = {
   id: string;
   listingId: string;
   listingTitle: string;
   read: boolean;
   createdAt: string;
+  buyerId: string;
   contact: { label: string; link: string } | null;
+  reputationScore: number | null;
+};
+
+export type Deal = {
+  listing: Listing;
+  reviewed: boolean; // whether the current user has already rated the other side
+};
+
+export type Review = {
+  id: string;
+  score: 1 | -1;
+  comment: string | null;
+  createdAt: string;
+};
+
+export type Profile = {
+  reputationScore: number;
 };

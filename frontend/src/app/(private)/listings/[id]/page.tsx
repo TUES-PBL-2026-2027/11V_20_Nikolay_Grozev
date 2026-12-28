@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import { StatusBadge } from "@/components/Badge";
 import { ContactSellerButton } from "@/components/ContactSellerButton";
+import { ReviewList } from "@/components/ReviewList";
 import { Seller } from "@/components/Seller";
 import { apiFetch, CATALOG_URL } from "@/lib/api";
 import { formatDateTime, formatPrice } from "@/lib/format";
 import { currentUserId } from "@/lib/session";
-import type { Listing, ListingDetails } from "@/lib/types";
+import type { Listing, ListingDetails, Review } from "@/lib/types";
 
 // cache(): the page title and the page share one backend call per request.
 const getListing = cache(async (id: string): Promise<ListingDetails> => {
@@ -51,6 +52,10 @@ async function Details({ params }: Pick<PageProps<"/listings/[id]">, "params">) 
           <time dateTime={listing.meetingDate}>{formatDateTime(listing.meetingDate)}</time>
         </p>
       )}
+      <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold">Reviews of the seller</h2>
+        <SellerReviews sellerId={listing.sellerId} />
+      </section>
     </article>
   );
 }
@@ -62,4 +67,13 @@ async function BuyerAction({ listing }: { listing: Listing }) {
     return <p className="text-muted">This is your listing.</p>;
   }
   return <ContactSellerButton listingId={listing.id} />;
+}
+
+async function SellerReviews({ sellerId }: { sellerId: string }) {
+  const url = `${CATALOG_URL}/api/reviews?userId=${encodeURIComponent(sellerId)}`;
+  const response = await apiFetch(url);
+  if (!response.ok) throw new Error("Could not load the reviews");
+  const reviews: Review[] = await response.json();
+
+  return <ReviewList reviews={reviews} />;
 }

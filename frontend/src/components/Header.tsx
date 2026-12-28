@@ -40,6 +40,7 @@ async function AccountLinks() {
       <Link href="/listings">Listings</Link>
       <Link href="/listings/new">Sell</Link>
       <Link href="/notifications">Notifications</Link>
+      <Link href="/deals">Deals</Link>
       <form action={logout}>
         <button type="submit">Log out</button>
       </form>
