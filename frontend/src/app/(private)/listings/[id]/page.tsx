@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import { StatusBadge } from "@/components/Badge";
+import { ContactSellerButton } from "@/components/ContactSellerButton";
 import { Seller } from "@/components/Seller";
 import { apiFetch, CATALOG_URL } from "@/lib/api";
 import { formatDateTime, formatPrice } from "@/lib/format";
-import type { ListingDetails } from "@/lib/types";
+import { currentUserId } from "@/lib/session";
+import type { Listing, ListingDetails } from "@/lib/types";
 
 // cache(): the page title and the page share one backend call per request.
 const getListing = cache(async (id: string): Promise<ListingDetails> => {
@@ -40,6 +42,7 @@ async function Details({ params }: Pick<PageProps<"/listings/[id]">, "params">) 
         <StatusBadge status={listing.status} />
       </div>
       <Seller sellerName={sellerName} sellerReputationScore={sellerReputationScore} />
+      <BuyerAction listing={listing} />
       <p className="whitespace-pre-line">{listing.description}</p>
       {listing.meetingLocation && <p>Meeting place: {listing.meetingLocation}</p>}
       {listing.meetingDate && (
@@ -50,4 +53,13 @@ async function Details({ params }: Pick<PageProps<"/listings/[id]">, "params">) 
       )}
     </article>
   );
+}
+
+// Only decides what to show. The backend refuses a sold or own listing itself.
+async function BuyerAction({ listing }: { listing: Listing }) {
+  if (listing.status === "SOLD") return null;
+  if ((await currentUserId()) === listing.sellerId) {
+    return <p className="text-muted">This is your listing.</p>;
+  }
+  return <ContactSellerButton listingId={listing.id} />;
 }

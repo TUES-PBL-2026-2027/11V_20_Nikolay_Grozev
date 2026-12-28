@@ -3,12 +3,13 @@ import type { Listing } from "@/lib/types";
 const tones = {
   positive: "bg-positive-soft text-positive-text",
   negative: "bg-negative-soft text-negative-text",
+  warning: "bg-warning-soft text-warning-text",
   neutral: "bg-elevated text-muted",
 };
 
 type Props = { tone: keyof typeof tones; children: React.ReactNode };
 
-function Badge({ tone, children }: Props) {
+export function Badge({ tone, children }: Props) {
   return (
     <span className={`rounded-full px-2 py-0.5 text-sm font-medium ${tones[tone]}`}>
       {children}

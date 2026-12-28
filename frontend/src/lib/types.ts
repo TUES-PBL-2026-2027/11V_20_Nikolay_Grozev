@@ -2,10 +2,12 @@
 export type FormState = {
   error?: string;
   values?: Record<string, string>;
+  success?: boolean;
 };
 
 export type Listing = {
   id: string;
+  sellerId: string;
   title: string;
   description: string;
   price: number;
@@ -19,4 +21,14 @@ export type ListingDetails = {
   listing: Listing;
   sellerName: string | null;
   sellerReputationScore: number | null;
+};
+
+// contact is null when the auth service cannot be reached.
+export type Notification = {
+  id: string;
+  listingId: string;
+  listingTitle: string;
+  read: boolean;
+  createdAt: string;
+  contact: { label: string; link: string } | null;
 };

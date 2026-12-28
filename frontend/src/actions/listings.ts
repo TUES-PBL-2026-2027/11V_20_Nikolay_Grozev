@@ -25,3 +25,12 @@ export async function createListing(_state: FormState, formData: FormData): Prom
   const listing: Listing = await response.json();
   redirect(`/listings/${listing.id}`);
 }
+
+export async function contactSeller(listingId: string): Promise<FormState> {
+  const url = `${CATALOG_URL}/api/listings/${encodeURIComponent(listingId)}/interest`;
+  const response = await apiFetch(url, { method: "POST" });
+  if (response.ok) return { success: true };
+
+  const problem = await response.json();
+  return { error: problem.detail };
+}
