@@ -1,3 +1,4 @@
+# Values in ${...} come from .env (see .env.example).
 services:
   postgres:
     image: postgres:17
@@ -7,8 +8,63 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - shopgroz
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      # -h forces TCP: during first-time setup the database answers only on a local socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+  auth-user-service:
+    build: ./backend/auth-user-service
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - shopgroz
+
+  catalog-notification-service:
+    build: ./backend/catalog-notification-service
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      AUTH_SERVICE_URL: http://auth-user-service:8081
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - shopgroz
+
+  frontend:
+    build: ./frontend/src
+    environment:
+      AUTH_SERVICE_URL: http://auth-user-service:8081
+      CATALOG_SERVICE_URL: http://catalog-notification-service:8082
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - auth-user-service
+      - catalog-notification-service
+    networks:
+      - shopgroz
+
+networks:
+  shopgroz:
+
+volumes:
+  postgres-data:
