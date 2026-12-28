@@ -17,9 +17,9 @@ I am a student and a beginner in Spring Boot, Docker and Kubernetes. I defend th
 Java 25, Spring Boot 4.2.1 (no 3.x dependency names), Maven, PostgreSQL 17, Flyway, Spring Data JPA (`ddl-auto: validate`), Next.js + Tailwind CSS, JUnit 5 + Mockito.
 
 ```
-auth-user-service/             port 8081, auth_schema
-catalog-notification-service/  port 8082, catalog_schema
-frontend/                      port 3000
+backend/auth-user-service/             port 8081, auth_schema
+backend/catalog-notification-service/  port 8082, catalog_schema
+frontend/src/                          port 3000
 k8s/  .github/workflows/  docker-compose.yml
 pom.xml                        <modules> only: one command runs all tests
 ```
@@ -31,7 +31,8 @@ pom.xml                        <modules> only: one command runs all tests
 - Constructor injection with `final` fields; no field `@Autowired`.
 - Return only DTOs (`record`), never entities.
 - Each service uses only its own schema. Access the other service's data only via REST, behind an interface (`BuyerContactClient`, `ReputationClient`).
-- Frontend: no business rules. Call relative `/api/...` paths, routed by Next.js rewrites. Rewrite targets are fixed at build time: pass them as `ARG`, defaulting to service names (identical in Compose and K8s).
+- Frontend: no business rules. Only the Next.js server calls the backend (Server Components read, Server Actions write), using `AUTH_SERVICE_URL` and `CATALOG_SERVICE_URL` read at runtime (same service names in Compose and K8s). The JWT is in an `httpOnly` cookie. Conventions: `frontend/STYLING.md`.
+- Images (step 20c) are the exception: the browser loads them through an `/api/images` rewrite. Its target is fixed at build time: pass it as `ARG`, defaulting to the service name.
 
 ## Design patterns (catalog-notification-service)
 Problem: the buyer's contact is displayed differently depending on their preferred channel.

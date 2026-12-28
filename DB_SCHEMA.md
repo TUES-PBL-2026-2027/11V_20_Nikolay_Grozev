@@ -114,6 +114,14 @@ X-Internal-Api-Key: ${INTERNAL_API_KEY}
 `phone` may be `null`. `401`: missing or wrong key. `404`: unknown user.
 
 ```
+POST http://auth-user-service:8081/internal/users/contacts
+X-Internal-Api-Key: ${INTERNAL_API_KEY}
+
+{ "userIds": ["uuid", "uuid"] }
+```
+`200`: a list of the objects above; unknown ids are left out. Used for lists, so one request serves all users.
+
+```
 PUT http://auth-user-service:8081/internal/users/{userId}/reputation
 X-Internal-Api-Key: ${INTERNAL_API_KEY}
 
@@ -122,9 +130,10 @@ X-Internal-Api-Key: ${INTERNAL_API_KEY}
 `204`: stored. `401` and `404` as above.
 
 - Base URL from `AUTH_SERVICE_URL`; timeout 2 seconds.
+- `GET /api/notifications?page=0` returns at most 50 notifications, newest first (`page` starts at 0; the size is fixed). Per item: `id`, `listingId`, `listingTitle`, `buyerId`, `read`, `createdAt`, `contact: { "label", "link" }`, `contactAvailable`, `reputationScore`. `POST /api/listings/{id}/interest` returns 201 with no body; `PATCH /api/notifications/{id}/read` returns 204.
 - **Never copy** contacts into the catalog database: fetch them when showing notifications (with the buyer's `reputationScore`).
 - If auth does not respond: return the notification with `contact: null`, `contactAvailable: false`, `reputationScore: null`, and log the error.
-- Listing details expose **only** `fullName` (seller name) and `reputationScore` from this response.
+- The listing list and details expose **only** `fullName` (seller name) and `reputationScore` from this response. Both return `{ "listing": {...}, "sellerName", "sellerReputationScore" }` per listing; the seller fields are `null` if auth does not respond.
 
 ## Reputation (MVP)
 
