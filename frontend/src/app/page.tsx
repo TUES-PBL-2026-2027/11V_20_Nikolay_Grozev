@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { primaryButton, secondaryButton } from "@/components/buttonStyles";
+import { primaryButton, secondaryButton } from "@/components/styles";
 
 export default function HomePage() {
   return (

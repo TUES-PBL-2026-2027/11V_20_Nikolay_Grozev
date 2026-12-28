@@ -38,6 +38,7 @@ async function AccountLinks() {
   return (
     <>
       <Link href="/listings">Listings</Link>
+      <Link href="/listings/new">Sell</Link>
       <form action={logout}>
         <button type="submit">Log out</button>
       </form>

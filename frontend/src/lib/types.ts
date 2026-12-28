@@ -4,7 +4,19 @@ export type FormState = {
   values?: Record<string, string>;
 };
 
-export type Profile = {
-  fullName: string;
-  reputationScore: number;
+export type Listing = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  meetingLocation: string | null;
+  meetingDate: string | null;
+  status: "ACTIVE" | "SOLD";
+};
+
+// The seller fields are null when the auth service cannot be reached.
+export type ListingDetails = {
+  listing: Listing;
+  sellerName: string | null;
+  sellerReputationScore: number | null;
 };

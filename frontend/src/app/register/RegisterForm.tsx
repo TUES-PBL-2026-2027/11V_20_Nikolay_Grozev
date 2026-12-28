@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { register } from "@/actions/auth";
-import { primaryButton } from "@/components/buttonStyles";
+import { primaryButton } from "@/components/styles";
 import { Field } from "@/components/Field";
 import { FormError } from "@/components/FormError";
 
